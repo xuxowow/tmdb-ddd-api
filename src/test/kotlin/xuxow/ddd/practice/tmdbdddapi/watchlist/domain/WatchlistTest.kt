@@ -7,7 +7,7 @@ import kotlin.test.assertFailsWith
 class WatchlistTest {
     @Test
     fun `can add movie`() {
-        val watchlist = Watchlist()
+        val watchlist = Watchlist(UserId(1))
 
         watchlist.add(MovieId(1))
 
@@ -16,7 +16,7 @@ class WatchlistTest {
 
     @Test
     fun `can not add movie already contains`() {
-        val watchlist = Watchlist()
+        val watchlist = Watchlist(UserId(1))
 
         watchlist.add(MovieId(1))
 
@@ -27,7 +27,7 @@ class WatchlistTest {
 
     @Test
     fun `can not exceed watch list max size`() {
-        val watchlist = Watchlist()
+        val watchlist = Watchlist(UserId(1))
         repeat(WATCHLIST_MAX_SIZE) { index ->
             watchlist.add(MovieId(index.toLong()))
         }
@@ -39,7 +39,7 @@ class WatchlistTest {
 
     @Test
     fun `can not mark movie as watched when not added`() {
-        val watchlist = Watchlist()
+        val watchlist = Watchlist(UserId(1))
 
         assertFailsWith<IllegalStateException> {
             watchlist.markAsWatched(MovieId(1))
@@ -48,7 +48,7 @@ class WatchlistTest {
 
     @Test
     fun `can change movie watched`() {
-        val watchlist = Watchlist()
+        val watchlist = Watchlist(UserId(1))
         val movieId = MovieId(1)
         watchlist.add(movieId)
         watchlist.markAsWatched((movieId))

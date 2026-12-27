@@ -3,7 +3,7 @@ package xuxow.ddd.practice.tmdbdddapi.watchlist.domain
 const val WATCHLIST_MAX_SIZE = 20
 
 
-class Watchlist {
+class Watchlist(val userId: UserId) {
     private val items = mutableListOf<WatchlistItem>()
 
     fun add(movieId: MovieId) {
