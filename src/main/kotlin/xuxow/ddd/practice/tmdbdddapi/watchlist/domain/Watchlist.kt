@@ -8,11 +8,11 @@ class Watchlist(val userId: UserId) {
 
     fun add(movieId: MovieId) {
         if( items.any { it.movieId == movieId} ) {
-            throw IllegalStateException("already added movie: ${movieId.value}")
+            throw WatchlistException("already added movie: ${movieId.value}")
         }
 
         if(items.size >= WATCHLIST_MAX_SIZE) {
-            throw IllegalStateException("watchlist can contain at most $WATCHLIST_MAX_SIZE movies")
+            throw WatchlistException("watchlist can contain at most $WATCHLIST_MAX_SIZE movies")
         }
 
         items.add(WatchlistItem(movieId))
@@ -24,7 +24,7 @@ class Watchlist(val userId: UserId) {
 
     fun markAsWatched(movieId: MovieId) {
         val item = items.find { it.movieId == movieId }
-            ?: throw IllegalStateException("movie is not in watchlist : ${movieId.value}")
+            ?: throw WatchlistException("movie is not in watchlist : ${movieId.value}")
         item.markAsWatched()
     }
 
