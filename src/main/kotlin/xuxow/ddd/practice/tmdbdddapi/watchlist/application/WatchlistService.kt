@@ -24,4 +24,6 @@ class WatchlistService(private val repository: WatchlistRepository) {
         repository.save(watchlist)
 
     }
+
+    fun getWatchlist(userId: UserId): Watchlist = repository.findByUserId(userId) ?: Watchlist(userId)
 }

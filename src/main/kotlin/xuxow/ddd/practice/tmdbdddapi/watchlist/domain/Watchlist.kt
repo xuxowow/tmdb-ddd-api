@@ -31,4 +31,6 @@ class Watchlist(val userId: UserId) {
     fun isWatched(movieId: MovieId) : Boolean {
         return items.find {it.movieId == movieId}?.watched == true
     }
+
+    fun items(): List<WatchlistItem> = items.toList()
 }

@@ -1,6 +1,7 @@
 package xuxow.ddd.practice.tmdbdddapi.watchlist.presentation
 
 import org.springframework.http.HttpStatus
+import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -11,18 +12,21 @@ import xuxow.ddd.practice.tmdbdddapi.watchlist.domain.MovieId
 import xuxow.ddd.practice.tmdbdddapi.watchlist.domain.UserId
 
 @RestController
-@RequestMapping("/users/{userId}/watchlist/movies/{movieId}")
+@RequestMapping("/users/{userId}/watchlist")
 class WatchlistController(private val service: WatchlistService) {
-    @PostMapping
+    @PostMapping("/movies/{movieId}")
     @ResponseStatus(HttpStatus.CREATED)
     fun addMovie(@PathVariable userId: Long, @PathVariable movieId: Long) {
         service.addMovie(UserId(userId), MovieId(movieId))
     }
 
-    @PostMapping("/watched")
+    @PostMapping("/movies/{movieId}/watched")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun markAsWatched(@PathVariable userId: Long, @PathVariable movieId: Long) {
         service.markAsWatched(UserId(userId), MovieId(movieId))
     }
+
+    @GetMapping
+    fun getWatchlist(@PathVariable userId: Long): WatchlistResponse = WatchlistResponse.from(service.getWatchlist((UserId(userId))))
 
 }
