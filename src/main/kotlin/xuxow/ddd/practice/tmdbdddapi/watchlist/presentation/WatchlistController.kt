@@ -27,6 +27,11 @@ class WatchlistController(private val service: WatchlistService) {
     }
 
     @GetMapping
-    fun getWatchlist(@PathVariable userId: Long): WatchlistResponse = WatchlistResponse.from(service.getWatchlist((UserId(userId))))
+    fun getWatchlist(@PathVariable userId: Long): WatchlistResponse {
+        val watchlist = service.getWatchlist((UserId(userId)))
+        val title = service.getTitle((watchlist))
+
+        return WatchlistResponse.from(watchlist, title)
+    }
 
 }

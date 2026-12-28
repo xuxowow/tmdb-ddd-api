@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 
 class WatchlistServiceTest {
     private val repository = InMemoryWatchlistRepository()
-    private val service = WatchlistService(repository)
+    private val movieTitleProvider = object: MovieTitleProvider {
+        override fun findTitle(movieId: MovieId): String? = "title ${movieId.value}"
+    }
+    private val service = WatchlistService(repository, movieTitleProvider)
 
     @Test
     fun `added movie is saved`() {
